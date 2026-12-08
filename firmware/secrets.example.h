@@ -6,5 +6,5 @@
 // (2592000 s = 30 days, which covers the deadline and the defense)
 
 #pragma once
-#define IOTHUB_HOST "<your-hub>.azure-devices.net"
-#define SAS_TOKEN   "SharedAccessSignature sr=...&sig=...&se=..."
+#define IOTHUB_HOST "malaka-iot-hub.azure-devices.net"
+#define SAS_TOKEN   "PASTE_YOUR_TOKEN_HERE"
