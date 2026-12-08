@@ -1,55 +1,86 @@
 {
-  "_note": "TEMPLATE. After building the Logic App in the portal, replace this whole file with the JSON from the Logic App's Code view.",
-  "definition": {
-    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
-    "contentVersion": "1.0.0.0",
-    "parameters": {
-      "$connections": { "defaultValue": {}, "type": "Object" }
-    },
-    "triggers": {
-      "When_a_resource_event_occurs": {
-        "type": "ApiConnectionWebhook",
-        "splitOn": "@triggerBody()",
-        "inputs": {
-          "host": { "connection": { "name": "@parameters('$connections')['azureeventgrid']['connectionId']" } },
-          "path": "/subscriptions/@{encodeURIComponent('<subscription-id>')}/providers/@{encodeURIComponent('Microsoft.Devices.IoTHubs')}/resource/eventSubscriptions",
-          "queries": { "x-ms-api-version": "2017-09-15-preview" },
-          "body": {
-            "properties": {
-              "topic": "/subscriptions/<subscription-id>/resourceGroups/<rg>/providers/Microsoft.Devices/IotHubs/<hub>",
-              "destination": {
-                "endpointType": "webhook",
-                "properties": { "endpointUrl": "@{listCallbackUrl()}" }
-              },
-              "filter": {
-                "includedEventTypes": [ "Microsoft.Devices.DeviceTelemetry" ],
-                "subjectBeginsWith": "devices/s18-2026512829",
-                "advancedFilters": [
-                  { "operatorType": "NumberGreaterThan", "key": "data.body.temperature", "value": 5 }
-                ]
-              }
+    "definition": {
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "triggers": {
+            "When_a_resource_event_occurs": {
+                "splitOn": "@triggerBody()",
+                "type": "ApiConnectionWebhook",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['azureeventgrid']['connectionId']"
+                        }
+                    },
+                    "body": {
+                        "properties": {
+                            "topic": "/subscriptions/2b4cbe7e-ac3f-4651-b02a-540cfce0613d/resourceGroups/malaka-iot/providers/Microsoft.Devices/IotHubs/malaka-iot-hub",
+                            "destination": {
+                                "endpointType": "webhook",
+                                "properties": {
+                                    "endpointUrl": "@listCallbackUrl()"
+                                }
+                            },
+                            "filter": {
+                                "includedEventTypes": [
+                                    "Microsoft.Devices.DeviceTelemetry"
+                                ]
+                            }
+                        }
+                    },
+                    "path": "/subscriptions/@{encodeURIComponent('2b4cbe7e-ac3f-4651-b02a-540cfce0613d')}/providers/@{encodeURIComponent('Microsoft.Devices.IoTHubs')}/resource/eventSubscriptions",
+                    "queries": {
+                        "x-ms-api-version": "2017-09-15-preview"
+                    }
+                }
             }
-          }
+        },
+        "actions": {
+            "Send_an_email_(V2)": {
+                "runAfter": {},
+                "type": "ApiConnection",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['outlook']['connectionId']"
+                        }
+                    },
+                    "method": "post",
+                    "body": {
+                        "To": "malakayasantha2000@gmail.com",
+                        "Subject": "@concat('[S18] Kimchi ALERT: ', string(triggerBody()?['data']?['body']?['temperature']), ' C, ', string(triggerBody()?['data']?['body']?['humidity']), ' %')",
+                        "Body": "<p class=\"editor-paragraph\">Kimchi fridge temperature is above 5 C. Device: s18-2026512829</p>",
+                        "Importance": "Normal"
+                    },
+                    "path": "/v2/Mail"
+                }
+            }
+        },
+        "outputs": {},
+        "parameters": {
+            "$connections": {
+                "type": "Object",
+                "defaultValue": {}
+            }
         }
-      }
     },
-    "actions": {
-      "Send_an_email_(V2)": {
-        "type": "ApiConnection",
-        "runAfter": {},
-        "inputs": {
-          "host": { "connection": { "name": "@parameters('$connections')['office365']['connectionId']" } },
-          "method": "post",
-          "path": "/v2/Mail",
-          "body": {
-            "To": "<your-email>",
-            "Subject": "[S18] Kimchi ALERT: @{triggerBody()?['data']?['body']?['temperature']} C, @{triggerBody()?['data']?['body']?['humidity']} %",
-            "Body": "<p>Kimchi refrigerator temperature is above 5 &deg;C.</p><p>Device: @{triggerBody()?['data']?['body']?['deviceId']}<br>Temperature: @{triggerBody()?['data']?['body']?['temperature']} C<br>Humidity: @{triggerBody()?['data']?['body']?['humidity']} %<br>Event time: @{triggerBody()?['eventTime']}</p>",
-            "Importance": "High"
-          }
+    "parameters": {
+        "$connections": {
+            "type": "Object",
+            "value": {
+                "azureeventgrid": {
+                    "id": "/subscriptions/2b4cbe7e-ac3f-4651-b02a-540cfce0613d/providers/Microsoft.Web/locations/koreacentral/managedApis/azureeventgrid",
+                    "connectionId": "/subscriptions/2b4cbe7e-ac3f-4651-b02a-540cfce0613d/resourceGroups/malaka-iot/providers/Microsoft.Web/connections/azureeventgrid",
+                    "connectionName": "azureeventgrid",
+                    "connectionProperties": {}
+                },
+                "outlook": {
+                    "id": "/subscriptions/2b4cbe7e-ac3f-4651-b02a-540cfce0613d/providers/Microsoft.Web/locations/koreacentral/managedApis/outlook",
+                    "connectionId": "/subscriptions/2b4cbe7e-ac3f-4651-b02a-540cfce0613d/resourceGroups/malaka-iot/providers/Microsoft.Web/connections/outlook",
+                    "connectionName": "outlook",
+                    "connectionProperties": {}
+                }
+            }
         }
-      }
-    },
-    "outputs": {}
-  }
+    }
 }
