@@ -1,14 +1,14 @@
 {
   "IsEncrypted": false,
   "Values": {
-    "AzureWebJobsStorage": "<storage connection string>",
+    "AzureWebJobsStorage": "",
     "FUNCTIONS_WORKER_RUNTIME": "node",
-    "IoTHubConnection": "<IoT Hub built-in endpoint: Event Hub-compatible connection string>",
-    "IoTHubEventHubName": "<Event Hub-compatible name, e.g. iothub-ehub-...>",
-    "CosmosDBConnection": "<Cosmos DB connection string>",
-    "CosmosDatabase": "<your lab database name>",
-    "CosmosContainer": "<your lab container name>",
-    "AzureSignalRConnectionString": "<SignalR connection string>"
+    "IoTHubConnection": "",
+    "IoTHubEventHubName": "iothub-ehub-malaka-iot-58124893-4ce034a20a",
+    "CosmosDBConnection": "",
+    "CosmosDatabase": "iotdb",
+    "CosmosContainer": "telemetry",
+    "AzureSignalRConnectionString": ""
   },
   "Host": {
     "CORS": "*"
