@@ -1,0 +1,14 @@
+local.settings.json
+secrets.h
+*.env
+.env*
+*.pem
+*.key
+*.pfx
+publishProfile*
+*.PublishSettings
+node_modules/
+dist/
+out/
+.vscode/
+.DS_Store
