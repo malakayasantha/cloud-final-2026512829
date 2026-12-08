@@ -1,0 +1,28 @@
+{
+  "bindings": [
+    {
+      "type": "eventHubTrigger",
+      "name": "messages",
+      "direction": "in",
+      "eventHubName": "%IoTHubEventHubName%",
+      "connection": "IoTHubConnection",
+      "consumerGroup": "s18func",
+      "cardinality": "many"
+    },
+    {
+      "type": "cosmosDB",
+      "name": "outputDocument",
+      "direction": "out",
+      "connection": "CosmosDBConnection",
+      "databaseName": "%CosmosDatabase%",
+      "containerName": "%CosmosContainer%"
+    },
+    {
+      "type": "signalR",
+      "name": "signalRMessages",
+      "direction": "out",
+      "hubName": "sensecloud",
+      "connectionStringSetting": "AzureSignalRConnectionString"
+    }
+  ]
+}

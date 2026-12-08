@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>S18 Kimchi Refrigerator - SenseCloud</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Kimchi Refrigerator Monitor</h1>
+    <p>Scenario S18 &middot; Device <code>s18-2026512829</code> &middot;
+       <span id="conn" class="conn off">SignalR: connecting</span></p>
+  </header>
+
+  <section class="cards">
+    <div class="card"><h3>Temperature</h3><div class="big" id="temp">--</div><small>&deg;C</small></div>
+    <div class="card"><h3>Humidity</h3><div class="big" id="hum">--</div><small>%</small></div>
+    <div class="card"><h3>Dew point</h3><div class="big" id="dp">--</div><small>&deg;C</small></div>
+    <div class="card"><h3>Status</h3><div class="status" id="status">--</div><small id="updated">no data yet</small></div>
+  </section>
+
+  <!-- Card widget: min/max of dewPoint over the last 12 readings (computed in the browser) -->
+  <section class="card widget">
+    <h3>Dew point &ndash; last 12 readings</h3>
+    <div class="minmax">
+      <div><span>Min</span><b id="dpMin">--</b> &deg;C</div>
+      <div><span>Max</span><b id="dpMax">--</b> &deg;C</div>
+      <div><span>Readings</span><b id="dpCount">0</b> / 12</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Recent readings</h3>
+    <table>
+      <thead><tr><th>Time</th><th>Temp (&deg;C)</th><th>RH (%)</th><th>Dew point (&deg;C)</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <!-- Extension C3: history chart -->
+  <section class="card">
+    <h3>Dew point history (extension C3)</h3>
+    <form id="histForm">
+      <label>From <input type="datetime-local" id="from" required></label>
+      <label>To <input type="datetime-local" id="to" required></label>
+      <button type="submit">Load</button>
+      <span id="histInfo"></span>
+    </form>
+    <canvas id="histChart" height="110"></canvas>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

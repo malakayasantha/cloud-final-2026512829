@@ -1,0 +1,25 @@
+{
+  "bindings": [
+    {
+      "type": "httpTrigger",
+      "name": "req",
+      "direction": "in",
+      "authLevel": "anonymous",
+      "methods": ["get"]
+    },
+    {
+      "type": "cosmosDB",
+      "name": "history",
+      "direction": "in",
+      "connection": "CosmosDBConnection",
+      "databaseName": "%CosmosDatabase%",
+      "containerName": "%CosmosContainer%",
+      "sqlQuery": "SELECT TOP 1000 c.timestamp, c.temperature, c.humidity, c.dewPoint, c.status FROM c WHERE c.deviceId = 's18-2026512829' AND c.timestamp >= {from} AND c.timestamp <= {to} ORDER BY c.timestamp ASC"
+    },
+    {
+      "type": "http",
+      "name": "res",
+      "direction": "out"
+    }
+  ]
+}

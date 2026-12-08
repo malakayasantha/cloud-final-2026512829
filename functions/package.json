@@ -1,0 +1,9 @@
+{
+  "name": "cloud-final-2026512829-functions",
+  "version": "1.0.0",
+  "description": "SenseCloud S18 Functions (Node.js, function.json model)",
+  "scripts": {
+    "start": "func start",
+    "test": "node ../tests/test-vectors.js"
+  }
+}

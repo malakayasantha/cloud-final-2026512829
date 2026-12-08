@@ -1,0 +1,26 @@
+body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #f4f6f8; color: #1d2733; }
+header h1 { margin: 0 0 4px; }
+header p { margin: 0 0 16px; color: #555; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.card { background: #fff; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 12px; }
+.card h3 { margin: 0 0 8px; font-size: 14px; color: #555; font-weight: 600; }
+.big { font-size: 34px; font-weight: 700; }
+.status { font-size: 20px; font-weight: 700; padding: 6px 10px; border-radius: 6px; display: inline-block; color: #fff; background: #999; }
+.minmax { display: flex; gap: 40px; }
+.minmax span { display: block; color: #777; font-size: 12px; }
+.minmax b { font-size: 26px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }
+td .pill { padding: 2px 8px; border-radius: 10px; color: #fff; font-size: 12px; font-weight: 600; }
+form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.conn { font-weight: 600; }
+.conn.on { color: #1a7f37; }
+.conn.off { color: #b42318; }
+
+/* One colour per status */
+.DRY { background: #e0a800 !important; }          /* amber */
+.NORMAL { background: #1a7f37 !important; }       /* green */
+.CONDENSATION { background: #1f6feb !important; } /* blue */
+.INVALID { background: #6e7781 !important; }      /* grey */
+
+@media (max-width: 800px) { .cards { grid-template-columns: repeat(2, 1fr); } }
