@@ -125,8 +125,8 @@ The CLI answered `Couldn't find a metric named success` because the dots in `d2c
 Saving the Logic App failed with `GmailConnectorPolicyViolation`, because a personal Gmail connection cannot be used together with the Event Grid connector. I replaced it with the Outlook.com "Send an email (V2)" action. The alert is still sent to my Gmail inbox.
 
 ## 7. Demo video
+https://youtu.be/TFy42Dkmivw
 
-Video (unlisted, under 5 minutes): VIDEO_LINK
 
 ## How to run the dashboard
 
