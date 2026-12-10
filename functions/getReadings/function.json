@@ -14,7 +14,7 @@
       "connection": "CosmosDBConnection",
       "databaseName": "%CosmosDatabase%",
       "containerName": "%CosmosContainer%",
-      "sqlQuery": "SELECT TOP 20 c.deviceId, c.scenario, c.temperature, c.humidity, c.dewPoint, c.status, c.timestamp FROM c WHERE c.deviceId = 's18-2026512829' ORDER BY c.timestamp DESC"
+      "sqlQuery": "SELECT TOP 20 c.deviceId, c.scenario, c.temperature, c.humidity, c.dewPoint, c.status, c.msgCount, c.timestamp FROM c WHERE c.deviceId = 's18-2026512829' ORDER BY c.timestamp DESC"
     },
     {
       "type": "http",
